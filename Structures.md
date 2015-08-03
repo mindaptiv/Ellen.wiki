@@ -58,8 +58,8 @@ cylonStruct acts as a container for holding user profile information, system set
  * _today's date, 1-31_
 * **uint32_t month**
  * _the current month, supported values are:
-   * _0 = invalid/error/missing_
-   * _1 = January_
+  * _0 = invalid/error/missing_
+    * _1 = January_
     * _2 = February_
     * _3 = March_
     * _4 = April_
