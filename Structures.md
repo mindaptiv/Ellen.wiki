@@ -351,7 +351,7 @@ storageStruct stores data specific to certain devices that are used for storage 
 * **uint32_t minDelay**
  * _The minimum delay allowed between two events, measured in microseconds. This value may also be 0 if the sensor only returns new data when actively observing a change in its readings._
 * **uint32_t type**
- * The specific type of sensor this object holds data for, based on the Android mapping found [here](http://developer.android.com/reference/android/hardware/Sensor.html)._
+ * _The specific type of sensor this object holds data for, based on the Android mapping found [here](http://developer.android.com/reference/android/hardware/Sensor.html)._
 * **uint32_t version**
  * _The release number of the given sensor._
 * **std::string vendor**
