@@ -5,7 +5,7 @@ _"By your command," - Cylon Centurion_
 The Cylon header contains [structure definitions](https://github.com/mindaptiv/Ellen/wiki/Structures) for several container types, and is meant to be platform agnostic and duplicated across all platforms for the [Final Five Project](https://github.com/mindaptiv/ellen/wiki/About).  For that reason, this header avoids utilizing any platform specific class definitions or includes.  
 
 ##Ellen.h
- 
+![ellen-tigh-in-battlestar--001](https://cloud.githubusercontent.com/assets/2531841/9043766/fccd7944-39d4-11e5-917d-3aca88499438.jpg)  
 _"We wanted to end the cycle of war between man and machine," - Ellen Tigh_  
 
 The Ellen header provides the function prototypes for all of the [methods](https://github.com/mindaptiv/foster/wiki/methods) used by the library as well as handling header includes for the required calls needed to build a [cylonStruct](https://github.com/mindaptiv/foster/wiki/structures).
