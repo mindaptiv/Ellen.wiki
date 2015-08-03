@@ -27,7 +27,6 @@
  * [Properties](https://github.com/mindaptiv/Ellen/wiki/Structures#properties)
 * [struct storageStruct](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-storagestruct)
 * [struct sensorStruct](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-sensorstruct)
-* [constants](https://github.com/mindaptiv/Ellen/wiki/Structures#constants)
 
 
 ###struct cylonStruct
