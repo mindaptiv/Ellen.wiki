@@ -25,6 +25,9 @@
 * [struct mouseStruct](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-mousestruct)
  * [Parent](https://github.com/mindaptiv/Ellen/wiki/Structures#parent-2)
  * [Properties](https://github.com/mindaptiv/Ellen/wiki/Structures#properties)
+* [struct storageStruct](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-storagestruct)
+* [struct sensorStruct](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-sensorstruct)
+* [constants](https://github.com/mindaptiv/Ellen/wiki/Structures#constants)
 
 
 ###struct cylonStruct
