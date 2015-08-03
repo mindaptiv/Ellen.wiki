@@ -1,4 +1,3 @@
-# Structures
 ##Cylon.h
 * [struct cylonStruct](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-cylonstruct)
  * [Time](https://github.com/mindaptiv/Ellen/wiki/Structures#time)
@@ -29,7 +28,7 @@
 
 
 ###struct cylonStruct
-cylonStruct acts as a container for holding user profile information, system settings, and hardware specifications, and should be compatible with Foster, as well as any other libraries as part of [the Final Five project.](https://github.com/mindaptiv/Ellen/wiki/About)
+cylonStruct acts as a container for holding user profile information, system settings, and hardware specifications, and should be compatible with Ellen, as well as any other libraries as part of [the Final Five project.](https://github.com/mindaptiv/Ellen/wiki/About)
 
 ####Variables
 ####Time
@@ -144,9 +143,9 @@ cylonStruct acts as a container for holding user profile information, system set
 * **uint32_t scannerCount**
  * _total number of currently attached image scanning devices, currently unused_
 * **std::list<struct deviceStruct> detectedDevices**
- * _doubly linked list filled with nodes of type [deviceStruct](https://github.com/mindaptiv/Foster/wiki/Structures#struct-devicestruct), for holding all detected devices' metadata, currently unused_
+ * _doubly linked list filled with nodes of type [deviceStruct](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-devicestruct), for holding all detected devices' metadata, currently unused_
 * **std::list<struct displayStruct> displayDevices**
- * _doubly linked list filled with nodes of type [displayStruct](https://github.com/mindaptiv/Foster/wiki/Structures#struct-displaystruct), for holding all detected displays' metadata, currently unused_
+ * _doubly linked list filled with nodes of type [displayStruct](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-displaystruct), for holding all detected displays' metadata, currently unused_
 * **std::list<struct controllerStruct> controllers**
  * _doubly linked list filled with nodes of type [controllerStruct](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-controllerstruct), for holding all detected controller's metadata, currently unused_
 * **std::list<struct storageStruct> storages**
@@ -230,7 +229,7 @@ deviceStruct acts as a container for holding specific information for a detected
  * _unique ID of the device, a string of "0" denotes a device with no valid ID found__
 
 ###struct displayStruct
-displayStruct holds additional information for a display device not normally found in a deviceStruct, but contains a pointer to a deviceStruct so that its location may be used for the list of deviceStructs found in [cylonStruct.](https://github.com/mindaptiv/Foster/wiki/Structures#struct-cylonstruct)
+displayStruct holds additional information for a display device not normally found in a deviceStruct, but contains a pointer to a deviceStruct so that its location may be used for the list of deviceStructs found in [cylonStruct.](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-cylonstruct)
 
 ####Variables
 ####Parent
