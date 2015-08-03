@@ -1,3 +1,40 @@
+##Ellen.h
+* [struct libFunc](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-libfunc)
+* [struct dynLib](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-dynlib)
+* [enum libraries](https://github.com/mindaptiv/Ellen/wiki/Structures#enum-libraries)
+
+
+###struct libFunc
+A structure for representing a function that has been dynamically loaded using the dlsym() method.
+
+####Variables
+* **const char* funcName**
+ * _the name of the function_
+* **void* funcAddr**
+ * _the address to the address, used as the return value for a dlsym() call_
+
+###struct dynLib
+A structure for representing a library that is to be dynamically linked with using the dlopen() method.
+
+####Variables
+* **const char* libName**
+ * _the name of the library_
+* **void* libAddr**
+ * _an address used for the return value of dlopen()_
+* **int versionNumber**
+ * _a value representing the latest version (found in research) of a given library, usually tied to a constant defined in the [Ellen header file](https://github.com/mindaptiv/ellen/wiki/files#ellenh)_
+* **int funcCount**
+ * _a value representing the number of functions that will need to be dynamically loaded via dlsym(), usually tied to a constant defined in the Ellen header file_
+* **libFunc* functions**
+ * _a pointer to an array of type libFunc to hold all of the functions loaded dynamically via dlsym(), usually filled in at the top of the [Ellen source file](https://github.com/mindaptiv/ellen/wiki/files#ellencpp)
+
+###enum libraries
+An enum for representing all of the libraries to be dynamically linked with using the dlopen() method.
+
+####Values
+* libc
+* libCount
+
 ##Cylon.h
 * [struct cylonStruct](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-cylonstruct)
  * [Time](https://github.com/mindaptiv/Ellen/wiki/Structures#time)
