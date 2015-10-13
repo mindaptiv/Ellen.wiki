@@ -16,6 +16,9 @@ _"We wanted to end the cycle of war between man and machine," - Ellen Tigh_
 ![ellen-tigh](https://cloud.githubusercontent.com/assets/2531841/10459976/771a5068-718f-11e5-9e72-a957a5b74c0c.jpg)  
 The Ellen source file houses the actual implementations of all the functions prototyped in the Ellen header.
 
+##SDL_GameControllerDB/
+Community created collection of mappings for various gamepad devices curated for use with SDL2's GameController class.  For more information please see the [SDL_GameControllerDB repo on GitHub.](https://github.com/gabomdq/SDL_GameControllerDB) Many thanks to all the contributors!
+
 ##README.md
 ![steve-jobs-in-south-park-3](https://cloud.githubusercontent.com/assets/2531841/6560175/a7fec7ba-c64d-11e4-8af9-389691739973.jpg)  
 _"Why won't it read!?" - Steve Jobs, South Park_  
