@@ -6,11 +6,14 @@ The Cylon header contains [structure definitions](https://github.com/mindaptiv/E
 
 ##Ellen.h
 ![ellen-tigh-in-battlestar--001](https://cloud.githubusercontent.com/assets/2531841/9043766/fccd7944-39d4-11e5-917d-3aca88499438.jpg)  
-_"We wanted to end the cycle of war between man and machine," - Ellen Tigh_  
+_"Whether you remember that life or not, at least you must understand what we were trying to do." - Ellen Tigh_  
 
 The Ellen header provides the function prototypes for all of the [methods](https://github.com/mindaptiv/foster/wiki/methods) used by the library as well as handling header includes for the required calls needed to build a [cylonStruct](https://github.com/mindaptiv/foster/wiki/structures).
 
 ##Ellen.cpp
+_"We wanted to end the cycle of war between man and machine," - Ellen Tigh_  
+
+![ellen-tigh](https://cloud.githubusercontent.com/assets/2531841/10459976/771a5068-718f-11e5-9e72-a957a5b74c0c.jpg)  
 The Ellen source file houses the actual implementations of all the functions prototyped in the Ellen header.
 
 ##README.md
