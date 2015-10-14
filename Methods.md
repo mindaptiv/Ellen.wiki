@@ -49,8 +49,18 @@ Builder functions are similar to constructors.  They call various producers to c
 * **struct cylonStruct buildEllen()**
  * This function acts similar to a constructor for a cylonStruct.  The struct is initialized and then filled by many of the above [producer methods](https://github.com/mindaptiv/Ellen/wiki/Methods#producers), finally returning the new cylonStruct.
 
-* **struct deviceStruct buildDevice()**
- * Currently unused.
+* **struct deviceStruct buildBlankDevice()**
+ * Creates a dummy device with default/error values for all fields.
+
+* **struct buildUsbDevice(struct libusb_device* usbDev, struct libusb_device_descriptor descriptor)**
+ * Returns a dummy device if libusb is found to not be opened in the allLibs table for ellen.cpp.  Otherwise, builds and returns a deviceStruct based off of data from the libusb structures.
+
+* **struct deviceStruct buildUsbDevice(struct libusb_device* usbDev, struct libusb_device_descriptor descriptor, int interfaceClass)**
+ * Returns a dummy device if libusb is found to not be opened in the allLibs table for ellen.cpp.  Otherwise, builds and returns a deviceStruct based off of data from the provided libusb structures.  Used for devices whose class is defined in their interface for libusb.
+
+* **struct deviceStruct buildControllerDevice(int index, const char* deviceName, int instanceID)**
+ * Returns a deviceStruct to be paired with a corresponding controllerStruct based on the fields provided.
+
 
 ### Linking
 Linking functions are used for dynamically loading in libraries that may or may not be available on a given version of Linux.  
