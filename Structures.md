@@ -1,10 +1,12 @@
 ##Ellen.h
+* [Constants](https://github.com/mindaptiv/Ellen/wiki/Structures#constants)
 * [struct libFunc](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-libfunc)
 * [struct dynLib](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-dynlib)
 * [enum libraries](https://github.com/mindaptiv/Ellen/wiki/Structures#enum-libraries)
 * [enum usbFunctions](https://github.com/mindaptiv/Ellen/wiki/Structures#enum-usbfunctions)
 * [enum sdlFunctions](https://github.com/mindaptiv/Ellen/wiki/Structures#enum-sdlfunctions)
 
+###Constants
 
 ###struct libFunc
 A structure for representing a function that has been dynamically loaded using the dlsym() method.
