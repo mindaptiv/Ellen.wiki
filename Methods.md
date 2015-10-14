@@ -61,6 +61,28 @@ Builder functions are similar to constructors.  They call various producers to c
 * **struct deviceStruct buildControllerDevice(int index, const char* deviceName, int instanceID)**
  * Returns a deviceStruct to be paired with a corresponding controllerStruct based on the fields provided.
 
+* **struct deviceStruct buildDisplayDevice(const char* displayName, int i)**
+ * Returns a deviceStruct based off of data provided to be paired with a corresponding displayStruct.
+
+* **struct deviceStruct buildStorageDevice(std::string storageName)**
+ * Returns a deviceStruct meant to be paired with a storageStruct used to represent some sort of storage drive, partition, or external storage device.  
+
+* **struct controllerStruct buildBlankController()**
+ * Returns a dummy controllerStruct whose fields are only populated with default/error values.
+
+* **struct controllerStruct buildController(deviceStruct device, int index, int id)**
+ * Returns a controllerStruct paired with the given deviceStruct argument based on the player number and unique ID fields provided.
+
+* **struct displayStruct buildBlankDisplay()**
+ * Returns a dummy displayStruct whose fields are only populated with default/error values.
+
+* **struct displayStruct buildDisplay(struct deviceStruct device, int i)**
+ * Returns a displayStruct paired with the given deviceStruct argument based on the display number field provided.  Will return a dummy displayStruct in cases where libsdl is found to not be opened in the allLibs table for ellen.cpp.  The builder makes a call to get the display bounds and display mode of the display at the provided display number argument, and stores this information in the struct to be returned.
+
+* **struct storageStruct buildStorage(struct deviceStruct device, std::string path, uint64_t freeSpace, uint64_t totalSpace)**
+ * Returns a storageStruct based on the provided data and paired with the provided deviceStruct argument.
+
+### Controllers
 
 ### Linking
 Linking functions are used for dynamically loading in libraries that may or may not be available on a given version of Linux.  
