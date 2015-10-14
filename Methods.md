@@ -55,10 +55,10 @@ Builder functions are similar to constructors.  They call various producers to c
 ### Linking
 Linking functions are used for dynamically loading in libraries that may or may not be available on a given version of Linux.  
 * **void fillTable()**
- * This function fills the dynLib structure array "allLibs" with information on a given library at a set index.  Currently, an example of how this should be done for future libraries is in place for libc, which should be available on all Linux machines with the LSB installed.
+ * This function fills the dynLib structure array "allLibs" with information on a given library at a set index.  
 
 * **void openLibs()**
  * This function attempts to open a library file via the dlopen() call, counting down in version number until the latest version installed is located.  If the dlopen() call is successful, the address for the library is stored in the proper location in allLibs, and the functions array of that lib's index in allLibs is populated utilizing a for loop that runs of the library's functionCount field and the dlsym() method.
 
 * **void closeLibs()**
- * This function runs over the entirety of the allLibs structure and attempts to close the library using dlclose().  If the operation fails, an error message prints.
+ * This function runs over the entirety of the allLibs structure and attempts to close the libraries found to be opened using dlclose(). 
