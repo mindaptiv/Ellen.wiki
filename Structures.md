@@ -34,7 +34,8 @@ A structure for representing a library that is to be dynamically linked with usi
 An enum for representing all of the libraries to be dynamically linked with using the dlopen() method.
 
 ####Values
-* libc
+* libsdl
+* libusb
 * libCount
 
 ##Cylon.h
