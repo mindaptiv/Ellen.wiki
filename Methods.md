@@ -42,7 +42,7 @@ In cases where the device is found to NOT be an SDL_GameController, the process 
 * Part 4 of this method handles all remaining files found in the GVFS mounting path for the current user that did not meet the MTP/USB matching patterns.  If the file is not "." or "..", new storage and device structures are created, stored in the appropriate lists of the cylonStruct, and mapped together using their path names and the detected free space/total space (which is also verified to be positive and of a ratio between 0 and 1 in terms of free space/total space).  Finally the directory opened in part 3 is closed using closedir.
 
 * **void produceLog(struct cylonStruct& et)**
- * Prints out a quick log containing the cylonStruct's location in memory, as well as the values of all other fields (excluding lists related to devices).
+ * Prints out a quick log containing the cylonStruct's location in memory, as well as the values of all other fields.
 
 ### Builders
 Builder functions are similar to constructors.  They call various producers to create an object, and then return the fully formed structure for consumption by another method.
