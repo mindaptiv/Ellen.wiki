@@ -2,6 +2,8 @@
 * [struct libFunc](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-libfunc)
 * [struct dynLib](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-dynlib)
 * [enum libraries](https://github.com/mindaptiv/Ellen/wiki/Structures#enum-libraries)
+* [enum usbFunctions](https://github.com/mindaptiv/Ellen/wiki/Structures#enum-usbFunctions)
+* [enum sdlFunctions](https://github.com/mindaptiv/Ellen/wiki/Structures#enum-sdlFunctions)
 
 
 ###struct libFunc
