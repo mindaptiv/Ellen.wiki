@@ -38,6 +38,45 @@ An enum for representing all of the libraries to be dynamically linked with usin
 * libusb
 * libCount
 
+###enum usbFunctions
+An enum for representing the value of every function to be dynamically loaded from libusb for fast by-name lookup in the allLibs table in ellen.cpp
+
+####Values
+* libusb_init_e
+* libusb_get_device_list_e
+* libusb_get_device_descriptor_e
+* libusb_get_active_config_descriptor_e
+* libsub_free_device_list_e
+* libusb_exit_e
+* libusb_get_bus_number_e
+* libusbCount
+
+###enum sdlFunctions
+An enum for representing the value of every function to be dynamically loaded from libsdl for fast by-name lookup in the allLibs tables in ellen.cpp
+
+####Values
+* SDL_NumJoysticks_e
+* SDL_IsGameController_e
+* SDL_JoystickOpen_e
+* SDL_GameControllerOpen_e
+* SDL_GameControllerName_e
+* SDL_JoystickInstanceID_e
+* SDL_GameControllerGetAxis_e
+* SDL_PollEvent_e
+* SDL_GameControllerNameForIndex_e
+* SDL_JoystickNameForIndex_e
+* SDL_JoystickGetAxis_e
+* SDL_SetHint_e
+* SDL_CreateWindow_e
+* SDL_Init_e
+* SDL_JoystickName_e
+* SDL_GL_SetAttribute_e
+* SDL_GetNumVideoDisplays_e
+* SDL_GetDisplayName_e
+* SDL_GetDisplayBounds_e
+* SDL_GetCurrentDisplayMode_e
+* libsdlCount
+
 ##Cylon.h
 * [struct cylonStruct](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-cylonstruct)
  * [Time](https://github.com/mindaptiv/Ellen/wiki/Structures#time)
