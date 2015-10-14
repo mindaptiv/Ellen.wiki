@@ -27,6 +27,8 @@ A structure for representing a library that is to be dynamically linked with usi
  * _a value representing the number of functions that will need to be dynamically loaded via dlsym(), usually tied to a constant defined in the Ellen header file_
 * **libFunc* functions**
  * _a pointer to an array of type libFunc to hold all of the functions loaded dynamically via dlsym(), usually filled in at the top of the [Ellen source file](https://github.com/mindaptiv/ellen/wiki/files#ellencpp)
+* **bool opened**
+ * _a boolean value denoting if the library associated with this dynLib struct was successfully opened_
 
 ###enum libraries
 An enum for representing all of the libraries to be dynamically linked with using the dlopen() method.
