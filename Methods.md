@@ -85,7 +85,7 @@ Builder functions are similar to constructors.  They call various producers to c
 
 ### Controllers
 Controller functions are used for handling various aspects of controllerStruct device input.  
-* **void pollControllerEvents(struct cylonStruct& et)
+* **void pollControllerEvents(struct cylonStruct& et)**
  * If libsdl is found to not be opened in the allLibs table, this method returns immediately.  Otherwise, so long as there are SDL_Events to be run, that event is pulled out and interpreted through a large chain of if-logic, with different behaviors depending on what the type of the event was
  * If the event is of type SDL_CONTROLLERBUTTONDOWN, the method verifies that the button tied to the event is still in a pressed state and iterates through the provided cylonStruct's controllers list to find the offending controllerStruct, then polls the status of the controller to update its buttons mask
  * If the event is of type SDL_CONTROLLERBUTTONUP, the method iterates through the provided cylonStruct's controllers list to find the offending controllerStruct, then polls the status of the controller to update its buttons mask
