@@ -444,17 +444,17 @@ deviceStruct acts as a container for holding specific information for a detected
 * **uint32_t deviceType**
  * _denotes the type of device described in the deviceStruct.  Additionally used for polymorphic structs for more specific deviceTypes that "inherit" from deviceStruct._
 * **uint32_t displayIndex**
- * _denotes the index of this deviceStruct's corresponding displayStruct IFF its type is equal to 8, otherwise the value is defaulted to zero_
+ * _denotes the index of this deviceStruct's corresponding displayStruct IFF its type is equal to DISPLAY_TYPE, otherwise the value is defaulted to zero_
 * **uint32_t controllerIndex**
- * _denotes the index of this deviceStruct's corresponding controllerStruct IFF its type is equal to 11, otherwise the value is defaulted to zero_
+ * _denotes the index of this deviceStruct's corresponding controllerStruct IFF its type is equal to CONTROLLER_TYPE, otherwise the value is defaulted to zero_
 * **uint32_t sensorsIndex**
- * _denotes the index of this struct's corresponding sensorStruct IFF its type is equal to 19, otherwise the value is defaulted to zero_
+ * _denotes the index of this struct's corresponding sensorStruct IFF its type is equal to SENSOR_TYPE, otherwise the value is defaulted to zero_
 * **uint32_t storageIndex**
- * _denotes the index of this struct's corresponding storageStruct IFF its type is equal to 17, otherwise the value is defaulted to zero_
+ * _denotes the index of this struct's corresponding storageStruct IFF its type is equal to STORAGE_TYPE, otherwise the value is defaulted to zero_
 
 ####Location
 * **uint32_t orientation**
- * _for cameras, denotes the orientation of the device IFF its type is equal to 5 (camera), otherwise defaults to 0.  While not yet implemented, this will also extend to devices of type 8 (display)_
+ * _rotation of device, where applicable_
 * **uint32_t panelLocation**
  * _for built in devices, such as laptop webcams, this value denotes the location of the device on the computer, supported values are:_
    * _0 = error/invalid/unknown_
