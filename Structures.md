@@ -375,7 +375,7 @@ cylonStruct acts as a container for holding user profile information, system set
  * _lowest address in memory that an application can access, currently unused_
 * **uintptr_t maxAppAaddress**
  * _highest address in memory that an application can access, currently unused_
-* **uint64_t hertz**
+* **float hertz**
  * _minimum supported value for processor speed measured in hertz_  
 
 ####Memory
@@ -434,7 +434,7 @@ cylonStruct acts as a container for holding user profile information, system set
 
 ####Error
 * **int32 error**
- * _placeholder for returning errors, currently unused_
+ * _mask for holding raised error bits_
 
 ###struct deviceStruct
 deviceStruct acts as a container for holding specific information for a detected device in a singular location.
@@ -442,29 +442,7 @@ deviceStruct acts as a container for holding specific information for a detected
 ####Variables
 ####Type
 * **uint32_t deviceType**
- * _denotes the type of device described in the deviceStruct.  Additionally used for polymorphic structs for more specific deviceTypes that "inherit" from deviceStruct.  Valid values include:_
-   * _0 = erroneous type_
-    * _1 = generic type_
-    * _2 = audio capture_
-    * _3 = audio render_
-    * _4 = storage_
-    * _5 = video capture_
-    * _6 = image scanner_
-    * _7 = location aware_
-    * _8 = display_
-    * _9 = mouse_
-    * _10 = keyboard_
-    * _11 = controller_
-    * _12 = touchscreen_
-    * _13 = touch pad_
-    * _14 = trackball_
-    * _15 = stylus_
-    * _16 = position_
-    * _17 = **currently unused**_
-    * _18 = rumble_
-    * _19 = sensor_
-    * _20 = bluetooth radio_
-
+ * _denotes the type of device described in the deviceStruct.  Additionally used for polymorphic structs for more specific deviceTypes that "inherit" from deviceStruct._
 * **uint32_t displayIndex**
  * _denotes the index of this deviceStruct's corresponding displayStruct IFF its type is equal to 8, otherwise the value is defaulted to zero_
 * **uint32_t controllerIndex**
@@ -473,8 +451,6 @@ deviceStruct acts as a container for holding specific information for a detected
  * _denotes the index of this struct's corresponding sensorStruct IFF its type is equal to 19, otherwise the value is defaulted to zero_
 * **uint32_t storageIndex**
  * _denotes the index of this struct's corresponding storageStruct IFF its type is equal to 17, otherwise the value is defaulted to zero_
-* **uint32_t vendorID**
- * _denotes the vendor ID of the device, when available_
 
 ####Location
 * **uint32_t orientation**
@@ -499,11 +475,19 @@ deviceStruct acts as a container for holding specific information for a detected
 * **uint32_t isDefault**
  * _true if the device is the default option for its device type, false otherwise_
 
-####Names
+####ID's
 * **std::string wName**
  * _name of the device, a string of "0" denotes a device with no valid name found_
-* **std::string id**
+* **std::string id_string**
  * _unique ID of the device, a string of "0" denotes a device with no valid ID found__
+* **int id_int**
+ * _unique ID number of the device, a value of 0 denotes a device without a unique ID in this field_
+* **uint32_t vendorID**
+ * _denotes the vendor ID of the device, when available_
+* **uint32_t usb_bus**
+ * _denotes the usb bus number of the device, when available_
+* **uint32_t udev_deviceNumber**
+ * _denotes the udev device number value for a device, when available_
 
 ###struct displayStruct
 displayStruct holds additional information for a display device not normally found in a deviceStruct, but contains a pointer to a deviceStruct so that its location may be used for the list of deviceStructs found in [cylonStruct.](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-cylonstruct)
@@ -546,6 +530,16 @@ displayStruct holds additional information for a display device not normally fou
 * **float rawDPIY**
  * _the raw dots per inch across the height of the primary monitor_* **float logicalDPI**
  * _the logical dots per inch of the primary monitor_
+* **uint32_t horizontalResolution**
+ * _the number of pixels wide the display's resolution is_
+* **uint32_t verticalResolution**
+ * _the number of pixels high the display's resolution is_
+* **float refreshRate**
+ * _the refresh rate in hertz for the display device_
+
+####Driver
+* **void* driverData**
+ * _a pointer to drive specific data for the display, when available_
 
 ####3D
 * **uint32_t isStereoscopicEnabled**
@@ -562,24 +556,26 @@ controllerStruct acts as a container for holding specific information for a dete
 ####Player
 * **uint32_t userIndex**
  * _The player number of the controller, starting from 0 (typically 0-3 for a 4 player game, so player 1 in a given match is userIndex 0)_
+* **uint32_t id**
+ * _Instance id number of the controller, if applicable (may be the same as userIndex on select platforms)_
 
 ####Buttons
 * **uint32_t packetNumber**
  * _Used to track if changes to the controller have occurred between requests_
-* **uint16_t buttons**
+* **uint32_t buttons**
  * _Bit mask based on [Windows documentation](https://msdn.microsoft.com/en-us/library/windows/desktop/microsoft.directx_sdk.reference.xinput_gamepad(v=vs.85).aspx) that defines which buttons are currently being pressed_
-* **int8 leftTrigger**
- * _Value between 0 & 255 representing how far the left trigger is depressed_
-* **int8 rightTrigger**
- * _Value between 0 & 255 representing how far the right trigger is depressed_
-* **int16 thumbLeftX**
- * _Left thumbstick x-axis value between -32768 and 32767, a value of 0 is centered, negative values signify left, positive values signify right_
-* **int16 thumbRightX**
- * _Right thumbstick x-axis value between -32768 and 32767, a value of 0 is centered, negative values signify left, positive values signify right_
-* **int16 thumbLeftY**
- * _Left thumbstick y-axis value between 32768 and 32767, a value of 0 is centered, negative values signify down, positive values signify up_
-* **int16 thumbRightY**
- * _Right thumbstick y-axis value between 32768 and 32767, a value of 0 is centered, negative values signify down, positive values signify up_
+* **float leftTrigger**
+ * _Value between 0 & 1.0 representing how far the left trigger is depressed_
+* **float rightTrigger**
+ * _Value between 0 & 1.0 representing how far the right trigger is depressed_
+* **float thumbLeftX**
+ * _Left thumbstick x-axis value between -1 and 1, a value of 0 is centered, negative values signify left, positive values signify right_
+* **float thumbRightX**
+ * _Right thumbstick x-axis value between -1 and 1, a value of 0 is centered, negative values signify left, positive values signify right_
+* **float thumbLeftY**
+ * _Left thumbstick y-axis value between -1 and 1, a value of 0 is centered, negative values signify down, positive values signify up_
+* **float thumbRightY**
+ * _Right thumbstick y-axis value between -1 and 1, a value of 0 is centered, negative values signify down, positive values signify up_
 
 ###struct mouseStruct
 mouseStruct stores a pooled set of data on the capabilities of all attached/detected mice, it is unused for the Ellen portion of the Final Five Project.
@@ -609,7 +605,7 @@ storageStruct stores data specific to certain devices that are used for storage 
 
 ####Properties
 * **std::string path**
- * _The path in the OS file system to the storage drive location._
+ * _The path in the OS file system to the storage drive location. Used as the unique lookup for the deviceStruct paired with this storageStruct_
 * **uint64_t bytesAvails**
  * _The space free in the storage drive measured in bytes_
 * **uint64_t totalBytes**
