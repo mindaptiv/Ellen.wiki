@@ -9,43 +9,43 @@
 
 ###Constants
 * **static const float OLD_THUMB_MIN**
- * Value for the minimum thumbstick value in SDL2
+ * _Value for the minimum thumbstick value in SDL2_
 * **static const float OLD_THUMB_MAX**
- * Max possible value for a thumbstick in SDL2
+ * _Max possible value for a thumbstick in SDL2_
 * **static const float OLD_THUMB_RANGE**
- * Difference between two previous constants
+ * _Difference between two previous constants_
 * **static const float NEW_THUMB_MIN**
- * The minimum value for a thumbstick in a controllerStruct
+ * _The minimum value for a thumbstick in a controllerStruct_
 * **static const float NEW_THUMB_MAX**
- * The max value for a thumbstick in a controllerStruct
+ * _The max value for a thumbstick in a controllerStruct_
 * **static const float NEW_THUMB_RANGE**
- * The difference between the two previous constants
+ * _The difference between the two previous constants_
 * **static const float OLD_TRIGGER_MIN**
- * The SDL2 min value for a trigger
+ * _The SDL2 min value for a trigger_
 * **static const float OLD_TRIGGER_MAX**
- * The SDL2 max value for a trigger
+ * _The SDL2 max value for a trigger_
 * **static const float OLD_TRIGGER_RANGE**
- * The difference between the two previous constants
+ * _The difference between the two previous constants_
 * **static const float NEW_TRIGGER_MIN**
- * The min trigger value for a controllerStruct
+ * _The min trigger value for a controllerStruct_
 * **static const float NEW_TRIGGER_MAX**
- * The max trigger value for a controllerStruct
+ * _The max trigger value for a controllerStruct_
 * **static const float NEW_TRIGGER_RANGE**
- * The difference between the two previous constants
+ * _The difference between the two previous constants_
 * **static const std::string AVATAR_PATH**
- * Path to user profile images in Ubuntu (tested in 14.04 and 15.04)
+ * _Path to user profile images in Ubuntu (tested in 14.04 and 15.04)_
 * **static const std::string AVATAR_TYPE**
- * ".png" for filenames
+ * _".png" for filenames_
 * **static const std::string ERROR_STRING**
- * Default error value for strings
+ * _Default error value for strings_
 * **static const std::string ERROR_INT**
- * Default error value for integers
+ * _Default error value for integers_
 * **static const int NUMBER_OF_VERSIONS_TO_LOOK_FORWARD**
- * How many versions to check ahead of the currently assumed library's version number (for checking if a newer version of a dylib is installed and loading it instead)
+ * _How many versions to check ahead of the currently assumed library's version number (for checking if a newer version of a dylib is installed and loading it instead)_
 * **static const int LIBUSB_LATEST_VERSION**
- * The latest known version of libusb (the last digit, so 0 in 1.2.0)
+ * _The latest known version of libusb (the last digit, so 0 in 1.2.0)_
 * **static const char* LIBUSB_LIB_NAME**
- * The name of the file to look up for dynamically opening
+ * _The name of the file to look up for dynamically opening_
 * **static const char* LIBUSB_INIT**
 * **static const char* LIBUSB_GET_DEVICE_LIST**
 * **static const char* LIBUSB_GET_DEVICE_DESCRIPTOR**
@@ -53,11 +53,11 @@
 * **static const char* LIBUSB_FREE_DEVICE_LIST**
 * **static const char* LIBUSB_EXIT**
 * **static const char* LIBUSB_GET_BUS_NUMBER**
- * Names of various libusb symbols for dynamically loading
+ * _Names of various libusb symbols for dynamically loading_
 * **static const int LIBSDL_LATEST_VERSION**
- * Latest known version of libsdl (the last digit, so 0 in 1.2.0)
+ * _Latest known version of libsdl (the last digit, so 0 in 1.2.0)_
 * **static const char* LIBSDL_LIB_NAME**
- * The name of the file to look up for dynamically loading libsdl
+ * _The name of the file to look up for dynamically loading libsdl_
 * **static const char* SDL_NUMJOYSTICKS**
 * **static const char* SDL_ISGAMECONTROLLER**
 * **static const char* SDL_JOYSTICKOPEN**
@@ -78,7 +78,7 @@
 * **static const char* SDL_GETDISPLAYNAME**
 * **static const char* SDL_GETDISPLAYBOUNDS**
 * **static const char* SDL_GETCURRENTDISPLAYMODE**
- * Symbol names for dynamically loading methods from libsdl
+ * _Symbol names for dynamically loading methods from libsdl_
 
 ###Typedefs
 Type definitions used for dynamically loaded symbols
