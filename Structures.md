@@ -213,6 +213,96 @@ An enum for representing the value of every function to be dynamically loaded fr
 * [struct storageStruct](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-storagestruct)
 * [struct sensorStruct](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-sensorstruct)
 
+###Constants
+* **static const int SUNDAY**
+* **static const int MONDAY**
+* **static const int TUESDAY**
+* **static const int WEDNESDAY**
+* **static const int THURSDAY**
+* **static const int FRIDAY**
+* **static const int SATURDAY**
+ * _values representing days of the week_
+* **static const int JANUARY**
+* **static const int FEBRUARY**
+* **static const int MARCH**
+* **static const int APRIL**
+* **static const int MAY**
+* **static const int JUNE**
+* **static const int JULY**
+* **static const int AUGUST**
+* **static const int SEPTEMBER**
+* **static const int OCTOBER**
+* **static const int NOVEMBER**
+* **static const int DECEMBER**
+ * _Values representing months of the year_
+* **static const int STANDARD_TIME**
+* **static const int DAYLIGHT_TIME**
+ * _Values representing if the user in daylight savings_
+* **static const int A_BUTTON**
+* **static const int B_BUTTON**
+* **static const int X_BUTTON**
+* **static const int Y_BUTTON**
+* **static const int UP_DPAD**
+* **static const int DOWN_DPAD**
+* **static const int LEFT_DPAD**
+* **static const int RIGHT_DPAD**
+* **static const int START_BUTTON**
+* **static const int SELECT_BUTTON**
+* **static const int LEFT_THUMB**
+* **static const int RIGHT_THUMB**
+* **static const int LEFT_SHOULDER**
+* **static const int RIGHT_SHOULDER**
+* **static const int HOME_BUTTON**
+ * _Values for specific buttons in controllerStruct "buttons" fields_
+* **static const int ERROR_TYPE**
+* **static const int GENERIC_TYPE**
+* **static const int AUDIO_CAPTURE_TYPE**
+* **static const int AUDIO_RENDER_TYPE**
+* **static const int STORAGE_TYPE**
+* **static const int VIDEO_CAPTURE_TYPE**
+* **static const int IMAGE_SCANNER_TYPE**
+* **static const int LOCATION_AWARE_TYPE**
+* **static const int DISPLAY_TYPE**
+* **static const int MOUSE_TYPE**
+* **static const int KEYBOARD_TYPE**
+* **static const int CONTROLLER_TYPE**
+* **static const int TOUCHSCREEN_TYPE**
+* **static const int TOUCH_PAD_TYPE**
+* **static const int TRACKBALL_TYPE**
+* **static const int STYLUS_TYPE**
+* **static const int POSITION_TYPE**
+* **static const int HID_TYPE**
+* **static const int RUMBLE_TYPE**
+* **static const int SENSOR_TYPE**
+* **static const int BLUETOOTH_RADIO_TYPE**
+* **static const int PHYSICAL_TYPE**
+* **static const int PRINTER_TYPE**
+* **static const int HUB_TYPE**
+* **static const int COMMUNICATIONS_DATA_TYPE**
+* **static const int SMART_CARD_TYPE**
+* **static const int CONTENT_SECURITY_TYPE**
+* **static const int PERSONAL_HEALTHCARE_TYPE**
+* **static const int BILLBOARD_TYPE**
+* **static const int WIRELESS_PHONE_TYPE**
+ * _Types of devices for categorizing a deviceStruct_
+* **static const int UNKNOWN_PANEL_LOCATION**
+* **static const int FRONT_PANEL**
+* **static const int BACK_PANEL**
+* **static const int TOP_PANEL**
+* **static const int BOTTOM_PANEL**
+* **static const int LEFT_PANEL**
+* **static const int RIGHT_PANEL**
+ * _Locations for integrated deviceStructs in the system, where applicable_
+* **static const int NO_ROTATION**
+* **static const int LANDSCAPE**
+* **static const int PORTRAIT**
+* **static const int FLIPPED_LANDSCAPE**
+* **static const int FLIPPED_PORTRAIT**
+ * _Orientations for deviceStructs and displayStructs that can be rotated_
+* **static const int CONTROLLERS_LIST_ID_SYNCH_ERROR**
+ * _Notes when ellen code fails to correctly synchronize data between a cylonStruct's controllers and detectedDevices lists_
+* **static const int INVALID_CONTROLLER_ID**
+ * _Notes when ellen code fails to correctly get the ID of a controller device_
 
 ###struct cylonStruct
 cylonStruct acts as a container for holding user profile information, system settings, and hardware specifications, and should be compatible with Ellen, as well as any other libraries as part of [the Final Five project.](https://github.com/mindaptiv/Ellen/wiki/About)
