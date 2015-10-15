@@ -1,5 +1,6 @@
 ##Ellen.h
 * [Constants](https://github.com/mindaptiv/Ellen/wiki/Structures#constants)
+* [typedefs](https://github.com/mindaptiv/Ellen/wiki/Structures#typedefs)
 * [struct libFunc](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-libfunc)
 * [struct dynLib](https://github.com/mindaptiv/Ellen/wiki/Structures#struct-dynlib)
 * [enum libraries](https://github.com/mindaptiv/Ellen/wiki/Structures#enum-libraries)
@@ -7,6 +8,107 @@
 * [enum sdlFunctions](https://github.com/mindaptiv/Ellen/wiki/Structures#enum-sdlfunctions)
 
 ###Constants
+* **static const float OLD_THUMB_MIN**
+ * Value for the minimum thumbstick value in SDL2
+* **static const float OLD_THUMB_MAX**
+ * Max possible value for a thumbstick in SDL2
+* **static const float OLD_THUMB_RANGE**
+ * Difference between two previous constants
+* **static const float NEW_THUMB_MIN**
+ * The minimum value for a thumbstick in a controllerStruct
+* **static const float NEW_THUMB_MAX**
+ * The max value for a thumbstick in a controllerStruct
+* **static const float NEW_THUMB_RANGE**
+ * The difference between the two previous constants
+* **static const float OLD_TRIGGER_MIN**
+ * The SDL2 min value for a trigger
+* **static const float OLD_TRIGGER_MAX**
+ * The SDL2 max value for a trigger
+* **static const float OLD_TRIGGER_RANGE**
+ * The difference between the two previous constants
+* **static const float NEW_TRIGGER_MIN**
+ * The min trigger value for a controllerStruct
+* **static const float NEW_TRIGGER_MAX**
+ * The max trigger value for a controllerStruct
+* **static const float NEW_TRIGGER_RANGE**
+ * The difference between the two previous constants
+* **static const std::string AVATAR_PATH**
+ * Path to user profile images in Ubuntu (tested in 14.04 and 15.04)
+* **static const std::string AVATAR_TYPE**
+ * ".png" for filenames
+* **static const std::string ERROR_STRING**
+ * Default error value for strings
+* **static const std::string ERROR_INT**
+ * Default error value for integers
+* **static const int NUMBER_OF_VERSIONS_TO_LOOK_FORWARD**
+ * How many versions to check ahead of the currently assumed library's version number (for checking if a newer version of a dylib is installed and loading it instead)
+* **static const int LIBUSB_LATEST_VERSION**
+ * The latest known version of libusb (the last digit, so 0 in 1.2.0)
+* **static const char* LIBUSB_LIB_NAME**
+ * The name of the file to look up for dynamically opening
+* **static const char* LIBUSB_INIT**
+* **static const char* LIBUSB_GET_DEVICE_LIST**
+* **static const char* LIBUSB_GET_DEVICE_DESCRIPTOR**
+* **static const char* LIBUSB_GET_ACTIVE_CONFIG_DESCRIPTOR**
+* **static const char* LIBUSB_FREE_DEVICE_LIST**
+* **static const char* LIBUSB_EXIT**
+* **static const char* LIBUSB_GET_BUS_NUMBER**
+ * Names of various libusb symbols for dynamically loading
+* **static const int LIBSDL_LATEST_VERSION**
+ * Latest known version of libsdl (the last digit, so 0 in 1.2.0)
+* **static const char* LIBSDL_LIB_NAME**
+ * The name of the file to look up for dynamically loading libsdl
+* **static const char* SDL_NUMJOYSTICKS**
+* **static const char* SDL_ISGAMECONTROLLER**
+* **static const char* SDL_JOYSTICKOPEN**
+* **static const char* SDL_GAMECONTROLLEROPEN**
+* **static const char* SDL_GAMECONTROLLERNAME**
+* **static const char* SDL_JOYSTICKINSTANCEID**
+* **static const char* SDL_GAMECONTROLLERGETAXIS**
+* **static const char* SDL_POLLEVENT**
+* **static const char* SDL_GAMECONTROLLERNAMEFORINDEX**
+* **static const char* SDL_JOYSTICKNAMEFORINDEX**
+* **static const char* SDL_JOYSTICKGETAXIS**
+* **static const char* SDL_SETHINT**
+* **static const char* SDL_CREATEWINDOW**
+* **static const char* SDL_INIT**
+* **static const char* SDL_GL_SETATTRIBUTE**
+* **static const char* SDL_SDL_JOYSTICKNAME**
+* **static const char* SDL_GETNUMVIDEODISPLAYS**
+* **static const char* SDL_GETDISPLAYNAME**
+* **static const char* SDL_GETDISPLAYBOUNDS**
+* **static const char* SDL_GETCURRENTDISPLAYMODE**
+ * Symbol names for dynamically loading methods from libsdl
+
+###Typedefs
+Type definitions used for dynamically loaded symbols
+* typedef int (*libusb_init_t)(libusb_context** context)
+* typedef void (*libusb_exit_t)(libusb_context* context)
+* typedef ssize_t (*libusb_get_device_list_t)(libusb_context* context, libusb_device*** list)
+* typedef void (*libusb_free_device_list_t)(libusb_device** list, int unref_devices)
+* typedef int (*libusb_get_device_descriptor_t) (libusb_device* device, libusb_device_descriptor* descriptor)
+* typedef uint8_t (*libusb_get_bus_number_t)(libusb_device* dev)
+* typedef SDL_bool (*SDL_IsGameController_t)(int joystick_index)
+* typedef int (*SDL_NumJoysticks_t)(void)
+* typedef SDL_Joystick* (*SDL_JoystickOpen_t)(int device_index)
+* typedef SDL_GameController* (*SDL_GameControllerOpen_t)(int joystick _index)
+* typedef const char* (*SDL_GameControllerName_t)(SDL_GameController* gamecontroller)
+* typedef SDL_JoystickID (*SDL_JoystickInstanceID_t)(SDL_GameController* gamecontroller, SDL_GameControllerAxis axis)
+* typedef Sint16 (*SDL_GameControllerGetAxis_t)(SDL_GameController* gamecontroller, SDL_GameControllerAxis axis)
+* typedef int (*SDL_PollEvent_t)(SDL_Event* event)
+* typedef const char* (*SDL_GameControllerNameForIndex_t)(int joystick_index)
+* typedef const char* (*SDL_JoystickNameForIndex_t)(int joystick_index)
+* typedef Sint16 (*SDL_JoystickGetAixs_t)(SDL_Joystick* joystick, int axis)
+* typedef SDL_bool (*SDL_SetHint_t)(const char* name, const char* value)
+* typedef SDL_Window* (*SDL_CreateWindow_t)(const char* title, int x, int y, int w, int h, Uint32 flags)
+* typedef int (*SDL_Init_t)(Uint32 flags);
+* typedef int (*SDL_GL_SetAttribute_t)(SDL_GLattr attr, int value)
+* typedef const char* (*SDL_JoystickName_t)(SDL_Joystick* joystick)
+* typedef int (*SDL_GetNumVidoeDisplays_t)(void)
+* typedef const char* (*SDL_GetDisplayName_t)(int displayIndex)
+* typedef int (*SDL_GetDisplayBounds_t)(int displayIndex, SDL_Rect* rect)
+* typedef int (*SDL_GetCurrentDisplayMode_t)(int displayIndex, SDL_DisplayMode* mode)
+
 
 ###struct libFunc
 A structure for representing a function that has been dynamically loaded using the dlsym() method.
